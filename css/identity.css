@@ -1,0 +1,193 @@
+/* Type for the DAMUN wordmark. Keep Pretendard available for extra glyphs. */
+@font-face{font-family:"Wanted Sans";src:url("../fonts/brand/wanted-site.woff2") format("woff2");font-weight:400 1000;font-style:normal;font-display:swap}
+@font-face{font-family:Outfit;src:url("../fonts/brand/outfit.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:swap}
+html:root{
+ --font:"Wanted Sans","Pretendard Variable","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+ --round:Outfit,var(--font);
+ --ink-brand:#122b4d;
+ --title-ink:var(--ink-brand);
+ --copy-ink:#425976;
+ --blue-ui:#175ab7;
+ --hairline:#e0e9f4;
+ --display:clamp(2rem,3.95vw,3.55rem);
+ --section-title:clamp(1.62rem,2.38vw,2.18rem);
+ --section-space:clamp(50px,5.65vw,84px);
+ --tracking:-.034em;
+}
+html[lang=en]:root{--tracking:-.027em}
+body,body :is(input,button,select,textarea){font-family:var(--font)}
+body {font-weight:430;letter-spacing:-.009em;text-rendering:optimizeLegibility}
+:lang(en) body {letter-spacing:0}
+body :is(.site-header,.site-header button,.site-footer,.latin,.eng-overline,.kicker,.brand-line,.hero-brand,.state,.signal-number,.signal-drag output,.home-specs,.c-mail,.ab-year time,.eng-steps button,.ed-label,.try-nav button,.policy-disclosure summary),body main :is(h1,h2,h3,h4,.btn,.go,.intro-link,.flagship-link,.eng-link,.try-watch,.to-gyro,.mechanism-jump){font-family:var(--round)}
+body[class] main :is(.ph,.product-hero,.eng-home,.eng-lab) h1,body.page-about main[data-page=about] .about-intro h1 {
+ font-weight:610;line-height:1.235;letter-spacing:var(--tracking)
+}
+html[lang=en] body[class] main :is(.ph,.product-hero,.eng-home,.eng-lab) h1,
+html[lang=en] .page-about main[data-page=about] .about-intro h1 {font-weight:535;line-height:1.12}
+body[class] main :is(.section,.cta,.paths,.home-mechanism,.motion-lab,.studio-about,.concept-collection) h2:not(.ed-label) {font-weight:605;letter-spacing:var(--tracking);line-height:1.31}
+html[lang=en] body main section h2:not(.ed-label){font-weight:535}
+body main :is(h3,h4) {font-weight:590;line-height:1.4}
+body main :is(p,li,dd) {letter-spacing:-.009em}
+html[lang=en] main :is(p,li,dd) {letter-spacing:0}
+body main :is(.ph .ph-lead,.eng-home .home-intro-copy>p,.product-hero .hero-copy .lead){line-height:1.73;font-weight:435}
+body main :is(.ph .ph-lead,.eng-home .home-intro-copy>p,.product-hero .hero-copy .lead,.ed-body p){text-wrap:pretty}
+main .section .ed-label,main .ph .kicker,main .eng-lab .eng-overline {font-weight:560}
+main .section .ed-label{color:#2461a9}
+main .section .ed-body>h2+.ab-years {margin-top:28px}
+body .site-header :is(.site-nav>ul>li>a,.home-link,.site-nav .sub-toggle,.locale summary) {font-weight:540;line-height:1.4}
+body .site-header :is(.site-nav>ul>li>a,.home-link,.site-nav .sub-toggle) svg {stroke-width:1.65}
+body .site-header .site-nav .nav-cta .btn {min-height:44px;border-radius:14px}
+body .site-header .site-nav .sub a{border-radius:12px}
+body .site-header .locale-list,body .site-header .site-nav .sub {border-color:var(--hairline);box-shadow:0 12px 38px #0b2a4b12}
+body .site-header .locale summary {font-size:.95rem;border-radius:12px}
+body .site-header .site-nav .sub a b {font-weight:560}
+body .site-header .brand>img {width:96px;max-width:100%;height:auto}
+body .site-header .header-inner {align-items:center}
+body main :is(.btn,.ph .btn,.cta .btn,.eng-home .home-actions .btn,.try-watch) {border-radius:14px;font-weight:570}
+body .site-footer .footer-utilities a,body .site-footer .f-mail a{font-weight:480;text-decoration-color:#ffffff60;text-underline-offset:5px}
+body .site-footer .footer-utilities a {display:inline-flex;align-items:center;min-height:44px}
+body .site-footer .footer-utilities a:hover,body .site-footer .f-mail a:hover {text-decoration-color:currentColor}
+body .site-footer .f-top{padding-block:30px}
+body .site-footer{background:#0c213e}
+body .section .ed-body :is(.head p,.points-stack p,.steps p,.clause-body p,.damun-system p){line-height:1.72}
+body main .ph .btn-primary,body main .cta .btn-primary {transition:background-color .18s ease}
+body main .ph .btn-primary:hover {background:#0d469e}
+@media(hover:hover) {
+ body main :is(.eng-link,.flagship-link,.studio-link,.go,.intro-link,.text-link):hover {text-decoration:underline;text-underline-offset:5px}
+}
+/* Main product story & paths */
+.page-index main .eng-home {background:radial-gradient(ellipse 55% 110% at 76% 41%,#204e87,transparent 87%),#0b2242}
+.page-index main .home-intro-copy .brand-line {color:#d6e6ff}
+.page-index main .eng-home .home-intro-copy>p {max-width:25em}
+.page-index main .signal-drag {border:1px solid #e4f3ff3d;background:#0b2444a6;border-radius:18px}
+.page-index .paths .pair>a,.page-rehaptic .modes .mode {border-radius:20px;overflow:hidden;border:1px solid var(--hairline);box-shadow:none}
+.page-index .paths .pair>a:hover {border-color:#9ab6db;box-shadow:0 8px 30px #163d7010}
+.page-index .paths .pair h3,.page-rehaptic .modes .mode h3 {font-size:clamp(1.22rem,1.62vw,1.48rem);font-weight:600}
+.page-index .paths .pair p {color:var(--copy-ink);line-height:1.6}
+.page-index .studio-about.wrap {column-gap:6%;padding-block:clamp(40px,4.8vw,74px)}
+.page-index .studio-about.wrap>img {max-width:414px}
+.page-index .studio-about.wrap>div p {max-width:28em}
+.page-index .studio-about.wrap>div .studio-link {display:inline-flex;align-items:center;min-height:44px;font-weight:560}
+.page-index .studio-about.wrap>div>h2 {font-size:clamp(1.62rem,2.43vw,2.2rem)}
+/* Keep the illustration airy and let the headline lead. */
+.page-about main[data-page=about]>.ph {background:linear-gradient(108deg,#fff 7%,#f8fbff 100%);padding-block:clamp(56px,5.5vw,82px)}
+.page-about main[data-page=about]>.ph>.wrap {column-gap:5%}
+.page-about main[data-page=about] .voice-art img {max-width:510px}
+.page-about main[data-page=about] .about-intro .kicker {letter-spacing:.12em;font-size:.83rem;font-weight:520}
+.page-about main[data-page=about] .about-intro .ph-lead {max-width:26em;margin-top:20px}
+.page-about .about-intro .intro-link {font-weight:570;margin-top:16px;gap:12px}
+.page-about #philosophy .damun-system {margin-top:26px}
+.page-about #philosophy .system-art {background:#f3f7fc}
+.page-about .ab-facts>div,.page-about .ab-year,.page-about .ab-road>li {border-color:var(--hairline)}
+.page-about .ab-facts dt {font-weight:550;color:var(--copy-ink)}
+.page-about .ab-facts dd {line-height:1.65}
+/* Activities and technical controls */
+.page-rehaptic .product-hero .product-intro .try-watch {border-color:#ffffff4d;background:#ffffff0b}
+.page-rehaptic .product-hero .product-intro .try-watch:hover {background:#ffffff20}
+.page-rehaptic main .try-studio :is(.try-nav button,.try-controls button) {font-weight:555}
+.page-rehaptic main .try-controls button {border-radius:14px}
+.page-rehaptic .try-controls button:active {background:#235596}
+.page-rehaptic .try-studio .try-tools button {color:#dcECff}
+.page-rehaptic .eng-pick .eng-options button {font-weight:510;min-height:44px}
+.page-rehaptic .eng-pick .eng-options button[aria-pressed=true]{font-weight:620}
+.page-rehaptic .concept-game .concept-copy p,.page-rehaptic .mode-body p {line-height:1.68}
+.page-technology main .eng-steps>div>button {font-weight:550}
+.page-technology main .eng-steps>div>button[aria-pressed=true] {font-weight:650}
+.page-technology main .eng-art .eng-note {color:#52677f;text-wrap:pretty}
+.page-technology main .eng-window,.page-technology main .spin-space {border-radius:20px}
+.page-technology main .eng-window:before {opacity:.54}
+.page-technology main .public-records li,.page-technology main .motion-key>li {line-height:1.65}
+.page-technology main .spin-switch button,.page-technology main .spin-tests button {min-height:44px}
+.page-technology main .eng-lab .eng-intro h1 {font-size:clamp(1.75rem,2.55vw,2.48rem)}
+/* Services and help */
+:is(.page-centers,.page-family) main .ph.svc-page {background:linear-gradient(110deg,#fff 4%,#f3f8fe 95%)}
+:is(.page-centers,.page-family) main .ph.svc-page .ph-copy .state {font-family:var(--round);font-weight:540;letter-spacing:-.008em}
+:is(.page-centers,.page-family) main .ph.svc-page .ph-copy .ph-lead {font-size:clamp(1rem,1.3vw,1.15rem)}
+:is(.page-centers,.page-family) main .svc-fig .concept-cap {margin-top:12px;letter-spacing:0;line-height:1.6;color:#4f6480}
+:is(.page-centers,.page-family) main .ph.svc-page .ph-copy h1 {font-size:clamp(2rem,3.65vw,3.36rem)}
+.page-centers main #faq .faq summary {font-family:var(--round);font-weight:560;line-height:1.5;min-height:52px}
+.page-centers main .center-film figcaption h3 {font-size:clamp(1.04rem,1.45vw,1.3rem)}
+.page-centers .ed-body .steps h3 {font-weight:610}
+.page-family main .table-wrap .compare :is(th,td){border-color:#d5e1ee;line-height:1.58}
+.page-family main .table-wrap .compare th {font-weight:560}
+.page-family main .table-wrap .compare tbody tr:nth-child(even) {background:#f6f9fe}
+.page-contact main .ph.contact-intro {background:linear-gradient(118deg,#fff,#eff6ff)}
+.page-contact .contact-intro .contact-card {border:1px solid #e0e8f2;border-radius:22px;box-shadow:0 10px 26px #17396708}
+.page-contact .contact-card .c-mail {font-weight:510;letter-spacing:-.014em;color:var(--ink-brand)}
+.page-contact .contact-guide dt {font-size:1.05rem;color:var(--ink-brand);font-weight:610}
+.page-contact .contact-guide dd {line-height:1.77}
+.page-privacy main .ph,.page-404 main .ph {background:#f7fafe}
+.page-privacy main .ph .ph-meta {font-size:.93rem;line-height:1.65;margin-top:17px;color:#475e78}
+.page-privacy main .clauses .clause h2:not(.ed-label) {font-size:clamp(1.24rem,1.65vw,1.5rem);font-weight:580;letter-spacing:-.022em}
+.page-privacy .clauses .clause-body {font-size:1rem;line-height:1.82;color:var(--copy-ink);max-width:46em}
+.page-privacy .clauses .clause {border-color:var(--hairline);scroll-margin-top:100px}
+.page-privacy .policy-disclosure summary {min-height:48px;font-size:1rem;font-weight:570}
+.page-404 main .notfound .wrap {max-width:870px}
+.page-404 main .notfound .nf-en h2 {font-size:clamp(1.35rem,2.4vw,2.1rem);font-weight:535;letter-spacing:-.02em}
+.page-404 main .notfound .kicker {color:#225fb9;font-weight:530;letter-spacing:.08em}
+@media(min-width:901px) {
+ .page-privacy .policy-index {position:sticky;top:100px;align-self:start;max-height:calc(100vh - 120px);overflow:auto}
+ .page-index main .eng-home .home-actions a.btn {padding-inline:24px}
+}
+@media(max-width:900px) {
+ body .site-header .brand>img {width:88px}
+ body .site-header .site-nav>ul>li>a:not(.btn),body .site-header .site-nav .sub-toggle {font-weight:560}
+ .page-about main[data-page=about]>.ph>.wrap {gap:12px}
+}
+@media(max-width:820px) {
+ html:root {--display:clamp(1.9rem,8.3vw,2.65rem);--section-title:clamp(1.5rem,6.5vw,1.96rem);--section-space:clamp(44px,7.7vw,62px)}
+ .page-about main[data-page=about]>.ph {padding-block:40px 30px}
+ .page-about main[data-page=about] .voice-art img {max-width:400px;width:96%}
+ .page-about main[data-page=about] .about-intro .ph-lead {margin-top:16px;max-width:32em}
+ .page-about main[data-page=about] .about-intro .intro-link {margin-top:9px}
+ .page-index .studio-about.wrap>img {max-width:335px}
+ .page-index main .eng-home {background:radial-gradient(ellipse 100% 61% at 64% 80%,#204d85,transparent 90%),#0b2242}
+ .page-index main .eng-home .home-intro-copy>p{max-width:32em}
+ :is(.page-centers,.page-family) main .ph.svc-page .ph-copy h1 {font-size:var(--display)}
+ .page-technology main .eng-lab .eng-intro h1 {font-size:clamp(1.6rem,7.2vw,2.1rem)}
+ .page-technology main .eng-lab .eng-steps>div>button {font-size:.95rem}
+ .page-technology main .eng-lab .eng-steps{grid-template-columns:repeat(3,minmax(0,1fr));column-gap:4px}
+ .page-privacy main .policy-disclosure {border:1px solid var(--hairline);padding-inline:17px;border-radius:14px;background:#f8fbff}
+ .page-privacy main .clauses {border-top:0}
+ .page-rehaptic .product-hero .product-intro .to-gyro {margin-inline-start:12px}
+ .page-contact main .ph .contact-card {padding:21px}
+ body .site-footer .f-top {padding-block:22px}
+}
+@media(max-width:480px) {
+ body .site-header .locale summary {font-size:.875rem}
+ .page-index .home-specs .wrap {padding-inline:0}
+ body .site-footer .footer-utilities a {font-size:.86rem}
+ .page-family main .table-wrap .compare :is(th,td) {font-size:.9rem;padding-inline:7px}
+}
+@media(max-width:359px){
+ html:root {--display:1.8rem}
+ body .site-header .locale summary {font-size:.8rem;gap:4px}
+ .page-rehaptic .product-hero .product-intro :is(.try-watch,.to-gyro){font-size:.85rem;margin-inline-start:0}
+ .page-technology main .eng-lab .eng-steps>div>button {font-size:.83rem}
+}
+@media(prefers-reduced-motion:reduce) {body main .ph .btn-primary,body main .cta .btn-primary {transition:none}}
+
+/* The desktop contents list has its own column, separate from the policy. */
+.page-privacy main .policy-index {display:none}
+.page-privacy main .policy-grid:has(.policy-disclosure) .clause {scroll-margin-top:92px}
+@media(min-width:901px) {
+ .page-privacy main .policy-grid:has(.policy-disclosure) {display:grid;grid-template-columns:minmax(198px,1fr) minmax(0,3.2fr);max-width:calc(1120px + 2 * var(--gutter));column-gap:clamp(42px,6vw,80px)}
+ .page-privacy main .policy-disclosure {display:none}
+ .page-privacy main .policy-index {display:block;border-top:1px solid #cbd9e9;padding-top:23px}
+ .page-privacy main .policy-index strong {font-size:1rem;font-weight:600;color:#112f56}
+ .page-privacy main .policy-index ul {list-style:none;padding:0;margin:12px 0 0}
+ .page-privacy main .policy-index a {display:flex;align-items:center;min-height:44px;padding-block:6px;font-size:15px;line-height:1.42;color:#425975;text-decoration:none}
+ .page-privacy main .policy-index a:is(:hover,:focus-visible) {color:#125cbc;text-decoration:underline;text-underline-offset:4px}
+}
+.page-index main .paths .pair>a>img {display:block;height:auto;width:100%;aspect-ratio:16/10;border:0;border-radius:0;box-shadow:none;object-fit:contain;background:#ebf3fe}
+.page-index main .paths .pair>a {background:white}
+.page-rehaptic main .modes .mode {background:white}
+.page-rehaptic main .modes .mode .mode-body {margin-top:0;padding:20px clamp(18px,2vw,27px) 23px}
+.page-rehaptic main .modes .mode .kit .concept-cap {margin:12px clamp(18px,2vw,27px) 0}
+.page-rehaptic main .modes .mode .kit img {border-radius:0}
+.page-rehaptic main .modes .mode .mode-top {gap:8px 15px;flex-wrap:wrap}
+.page-rehaptic main .modes .mode .mode-top .state {line-height:1.55}
+.page-rehaptic main .modes .mode .go {display:inline-flex;align-self:flex-start;align-items:center;min-height:44px}
+.page-centers #faq .faq details[open] summary {color:#1654ab}
+.page-centers #faq .faq details {border-color:#d8e3ef}
+.page-centers #faq .faq .ans {max-width:44em;line-height:1.75}
