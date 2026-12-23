@@ -26,7 +26,7 @@
 
   <link rel="stylesheet" href="fonts/pretendard.css">
   <link rel="stylesheet" href="css/style.css">
-<link rel="stylesheet" href="css/studio.css?v=11"><link rel="stylesheet" href="css/showcase.css?v=27"><link rel="stylesheet" href="css/engineering.css?v=3"><script defer src="js/engineering.js?v=10"></script><link rel="stylesheet" href="css/prototype.css?v=6"><script defer src="js/prototype.js?v=8"></script><link rel="stylesheet" href="css/finish.css?v=16"><script defer src="js/finish.js?v=14"></script><link rel="stylesheet" href="css/clarity.css?v=4"><link rel="stylesheet" href="css/identity.css?v=2"></head>
+<link rel="stylesheet" href="css/studio.css?v=11"><link rel="stylesheet" href="css/showcase.css?v=27"><link rel="stylesheet" href="css/engineering.css?v=3"><script defer src="js/engineering.js?v=10"></script><link rel="stylesheet" href="css/prototype.css?v=6"><script defer src="js/prototype.js?v=8"></script><link rel="stylesheet" href="css/finish.css?v=16"><script defer src="js/finish.js?v=14"></script><link rel="stylesheet" href="css/grip-motion.css?v=1"><script defer src="js/grip-motion.js?v=1"></script><link rel="stylesheet" href="css/clarity.css?v=4"><link rel="stylesheet" href="css/identity.css?v=2"></head>
 <body class="page-technology">
   <a class="skip" href="#main">본문 바로가기</a>
 
@@ -81,7 +81,7 @@
 
 
     <section id="platform" class="section platform-section"><div class="wrap">
-    <div class="head" id="domains"><h2>활동에 따라 달라지는 훈련 기록</h2><p>활동을 선택해 그립 입력이 화면과 기록으로 이어지는 과정을 살펴보세요.</p></div>
+    <div class="head" id="domains"><h2>활동에 따라 달라지는 훈련 기록</h2><p>세 가지 예시 중 하나를 골라 그립을 누르는 동작이 어떻게 기록되는지 살펴보세요.</p></div>
     <div class="ps-board"><div class="ps-controls"><fieldset><legend class="sr-only">훈련 예시 선택</legend><label><input type="radio" name="platform-activity" value="handExercise" aria-controls="ps-view-handExercise ps-record-handExercise" checked><span>손 운동</span></label><label><input type="radio" name="platform-activity" value="rhythm" aria-controls="ps-view-rhythm ps-record-rhythm"><span>리듬 놀이</span></label><label><input type="radio" name="platform-activity" value="sequence" aria-controls="ps-view-sequence ps-record-sequence"><span>숫자 따라 누르기</span></label></fieldset></div>
     <div class="ps-flow">
     <div class="ps-stage ps-input"><h3>그립 입력</h3><div class="ps-grips"><img loading="lazy" width="900" height="520" src="img/grip-pair.svg" alt="독립 레버가 달린 좌우 그립 모델"></div><p>양손의 레버 8개가 손가락별 눌림 깊이를 읽습니다.</p></div>
@@ -97,24 +97,46 @@
 
 
     <section id="v3" class="spin-lab section"><div class="wrap">
-    <div class="spin-copy"><p class="kicker">차세대 그립 · 개발 콘셉트</p>
-    <h2>손을 올릴 때와<br>그립을 기울일 때</h2>
-    <p>그립을 똑바로 세운 채 위로 올리면 손의 높이만 바뀝니다. 그 자리에서 손목을 돌리면 그립의 방향이 달라집니다.</p>
-    <dl class="motion-key"><dt>위치</dt><dd>카메라로 양쪽 그립의 표시를 따라가며 손의 위치를 추정하는 구상입니다.</dd>
-    <dt>회전</dt><dd>자이로는 세 축의 회전 속도를 읽습니다. 예시에서는 기울어진 각도로 보여 줍니다.</dd>
-    <dt>쥐기</dt><dd>레버를 누르는 동안에만 빛이 켜집니다.</dd></dl>
-    <a class="gyro-inline" href="rehaptic.html#planned-activities">자이로 놀이 두 편 보기 →</a></div>
-    <div class="spin-example" data-root="viewer/"><div class="spin-hud"><strong>위치 시뮬레이션</strong><span class="spin-coords"></span></div>
-    <div class="spin-space" tabindex="0" role="group" aria-label="그립 이동, 방향키로 조작">
-    <svg class="spin-lines" viewbox="0 0 100 100" preserveaspectratio="none" aria-hidden="true"><path d="M0 50H100M50 0V100"></path><line x1="50" y1="50" x2="50" y2="50"></line></svg>
-    <div class="spin-frame">
-    <svg viewbox="0 0 520 250" aria-hidden="true"><path d="M76 175A196 196 0 0 1 444 175" fill="none" stroke="#94d9ff" stroke-width="6" stroke-dasharray="1 10"></path><circle cx="260" cy="183" r="8" fill="white"></circle><path d="M260 183V14" stroke="#90eaff" stroke-width="3"></path></svg>
-    <canvas width="640" height="416" aria-hidden="true"></canvas><div class="spin-beam"></div></div></div>
-    <div class="spin-tests"><button type="button" data-lift="">똑바로 올리기 ↑</button><button type="button" data-turn="">제자리 회전 ↻</button></div>
-    <div class="spin-switch"><label for="angle">기울기</label><input id="angle" type="range" min="-45" max="45" value="0" step="1"><output for="angle">0°</output>
-    <button type="button" aria-pressed="false">쥐기</button></div>
-    <div class="spin-switch"><label for="spin-z">앞뒤 이동</label><input id="spin-z" type="range" min="-100" max="100" value="0" step="5"><output for="spin-z">0</output><button class="spin-reset" type="button">원위치</button></div>
-    <span class="spin-foot">그립을 끌거나 방향키로 옮겨 보세요. X·Y와 앞뒤 값은 중심에서의 상대 위치(−100~100)로, 실제 측정값이 아닙니다.</span>
+    <div class="spin-copy"><p class="kicker">움직임 감지 원리</p>
+    <h2>그립을 옮기고,<br>기울이고, 쥐면</h2>
+    <p>그립을 위로 옮겨도 기울기는 그대로입니다. 제자리에서 기울이면 위치는 그대로죠. 그 상태에서 그립을 쥐면 레버만 안으로 들어갑니다.</p>
+    <dl class="motion-key"><dt>위치</dt><dd>화면에서 그립을 끌어 옮겨 보세요. 실제 위치는 카메라로 그립의 표시를 따라가며 추정하는 방식을 검토하고 있습니다.</dd>
+    <dt>회전</dt><dd>자이로 센서는 회전 속도를 읽습니다. 여기서는 회전한 정도를 각도로 보여 줍니다.</dd>
+    <dt>눌림</dt><dd>레버는 손가락마다 따로 움직입니다. 이 예시에서는 네 레버를 함께 누릅니다.</dd></dl>
+    <a class="gyro-inline" href="rehaptic.html#lineup">리헵틱 콘텐츠 보기 →</a></div>
+    <div class="motion-console">
+     <div class="mc-title"><strong>그립 움직임 시뮬레이션</strong><button type="button" data-home="">원위치 ↺</button></div>
+     <div class="mc-board" tabindex="0" role="group" aria-label="그립 위치 조절, 끌거나 방향키를 사용하세요">
+      <svg class="mc-grid" viewbox="0 0 100 100" preserveaspectratio="none" aria-hidden="true">
+       <path d="M0 50H100M50 0V100"></path><line x1="50" x2="50" y1="50" y2="50"></line>
+      </svg>
+      <div class="mc-object" aria-hidden="true">
+       <div class="mc-orbit"></div>
+       <svg class="mc-case" viewbox="110 -2 418 418">
+        <defs>
+         <clippath id="mc-body"><path d="M120 12H500V392H120V330H219L224 256L240 198L272 141L320 87L289 39H120Z"></path></clippath>
+         <clippath id="mc-levers"><path d="M120 39H289L320 87L272 141L240 198L224 256L219 330H120Z"></path></clippath>
+        </defs>
+        <g transform="rotate(-14 320 208)">
+         <g class="mc-bank"><g clip-path="url(#mc-levers)"><image width="640" height="416" href="viewer/motion.webp"></image></g>
+          <path d="M276 72l-10 15M237 135l-9 20M206 202l-5 25M186 277v24" fill="none" stroke="#0077c7" stroke-linecap="round" stroke-width="10"></path>
+         </g>
+         <g clip-path="url(#mc-body)"><image width="640" height="416" href="viewer/motion.webp"></image></g>
+        </g>
+       </svg>
+      </div>
+      <span class="mc-position"></span>
+      <span class="mc-state"><i></i><b></b></span>
+     </div>
+     <div class="mc-actions">
+      <button type="button" data-lift="" aria-pressed="false">위로 이동</button>
+      <button type="button" data-turn="" aria-pressed="false">제자리 회전</button>
+      <button type="button" data-press="" aria-pressed="false">쥐기</button>
+     </div>
+     <label class="mc-field" for="angle">기울기<input id="angle" type="range" min="-45" max="45" value="0"><output for="angle">0°</output></label>
+     <label class="mc-field" for="spin-z">앞뒤 이동<input id="spin-z" type="range" min="-100" max="100" step="5" value="0"><output for="spin-z">0</output></label>
+     <label class="mc-field" for="lever-depth">눌림 깊이<input id="lever-depth" type="range" min="0" max="100" value="0"><output for="lever-depth">0%</output></label>
+     <p class="mc-note">그립을 끌거나 방향키로 이동하세요. 위치는 중심 기준 상대값이며 모든 수치는 설명용입니다.</p>
     </div></div></section><section class="section">
       <div class="wrap narrow">
         <p class="notice"><strong>수행 기록 안내</strong>이 값은 훈련을 어떻게 했는지에 대한 기록입니다. 진단이 아니며, 의학적 판단은 담당 의료인의 몫입니다.</p>

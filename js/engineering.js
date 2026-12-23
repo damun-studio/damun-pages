@@ -152,6 +152,22 @@
     let current, inView=false, paused=false;
     screens.forEach(screen=>{
       const film=screen.querySelector('video');
+      const sound=screen.querySelector('.clip-audio');
+      if(sound){
+        const updateSound=()=>{
+          sound.setAttribute('aria-pressed',String(!film.muted));
+          sound.textContent=film.muted?L('소리 켜기','Sound on'):L('소리 끄기','Mute');
+        };
+        film.addEventListener('volumechange',updateSound);
+        sound.onclick=()=>{
+          film.muted=!film.muted;
+          updateSound();
+          if(!film.muted){
+            paused=false;
+            film.play().catch(()=>{film.controls=true;});
+          }
+        };
+      }
       const transport=screen.querySelector('.eng-transport');
       const toggle=transport.querySelector('.eng-toggle');
       const expand=transport.querySelector('.eng-full');
@@ -188,7 +204,7 @@
     });
     const auto=()=>{if(inView && !paused && !reduced.matches && !document.hidden)current.play().catch(()=>{});};
     function select(i) {
-      if(current)current.pause();
+      if(current){current.pause();current.muted=true;}
       choices.forEach((b,j)=>b.setAttribute('aria-pressed',j===i));
       screens.forEach((screen,j)=>screen.hidden=j!==i);
       current=screens[i].querySelector('video');
@@ -198,7 +214,8 @@
     }
     choices.forEach((b,i)=>b.onclick=()=>select(i));
     function linked(){
-      const i=screens.findIndex(item=>'#'+item.id===location.hash);
+      const target=['#planned-activities','#v3'].includes(location.hash)?'#flag-signals':location.hash;
+      const i=screens.findIndex(item=>'#'+item.id===target);
       if(i>=0){select(i);gallery.scrollIntoView({block:'start',behavior:'instant'});}
       else if(!current)select(1);
     }

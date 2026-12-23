@@ -26,7 +26,7 @@
 
   <link rel="stylesheet" href="../fonts/pretendard.css">
   <link rel="stylesheet" href="../css/style.css">
-<link rel="stylesheet" href="../css/studio.css?v=11"><link rel="stylesheet" href="../css/showcase.css?v=27"><link rel="stylesheet" href="../css/engineering.css?v=3"><script defer src="../js/engineering.js?v=10"></script><link rel="stylesheet" href="../css/prototype.css?v=6"><script defer src="../js/prototype.js?v=8"></script><link rel="stylesheet" href="../css/finish.css?v=16"><script defer src="../js/finish.js?v=14"></script><link rel="stylesheet" href="../css/clarity.css?v=4"><link rel="stylesheet" href="../css/identity.css?v=2"></head>
+<link rel="stylesheet" href="../css/studio.css?v=11"><link rel="stylesheet" href="../css/showcase.css?v=27"><link rel="stylesheet" href="../css/engineering.css?v=3"><script defer src="../js/engineering.js?v=10"></script><link rel="stylesheet" href="../css/prototype.css?v=6"><script defer src="../js/prototype.js?v=8"></script><link rel="stylesheet" href="../css/finish.css?v=16"><script defer src="../js/finish.js?v=14"></script><link rel="stylesheet" href="../css/grip-motion.css?v=1"><script defer src="../js/grip-motion.js?v=1"></script><link rel="stylesheet" href="../css/clarity.css?v=4"><link rel="stylesheet" href="../css/identity.css?v=2"></head>
 <body class="page-technology">
   <a class="skip" href="#main">Skip to content</a>
 
@@ -81,7 +81,7 @@
 
 
     <section id="platform" class="section platform-section"><div class="wrap">
-    <div class="head" id="domains"><h2>How each activity is recorded</h2><p>Choose an activity to see how a press on the grip appears on screen and in a training record.</p></div>
+    <div class="head" id="domains"><h2>How each activity is recorded</h2><p>Choose one of three examples to see how a grip press appears on screen and in the activity record.</p></div>
     <div class="ps-board"><div class="ps-controls"><fieldset><legend class="sr-only">Choose a training example</legend><label><input type="radio" name="platform-activity" value="handExercise" aria-controls="ps-view-handExercise ps-record-handExercise" checked><span>Hand exercise</span></label><label><input type="radio" name="platform-activity" value="rhythm" aria-controls="ps-view-rhythm ps-record-rhythm"><span>Rhythm play</span></label><label><input type="radio" name="platform-activity" value="sequence" aria-controls="ps-view-sequence ps-record-sequence"><span>Follow the Numbers</span></label></fieldset></div>
     <div class="ps-flow">
     <div class="ps-stage ps-input"><h3>Grip input</h3><div class="ps-grips"><img loading="lazy" width="900" height="520" src="../img/grip-pair.svg" alt="Left and right grips with independent levers"></div><p>Eight independent levers capture how far each finger presses.</p></div>
@@ -97,24 +97,46 @@
 
 
     <section id="v3" class="spin-lab section"><div class="wrap">
-    <div class="spin-copy"><p class="kicker">Next-generation grip · Concept</p>
-    <h2>Moving the grip vs. turning it</h2>
-    <p>Lift the grip straight up and its height changes. Turn it in place and its orientation changes.</p>
-    <dl class="motion-key"><dt>Position</dt><dd>A camera could follow a marker on each grip to estimate its position.</dd>
-    <dt>Rotation</dt><dd>A gyroscope measures rotation rates on three axes. This demo shows the resulting tilt.</dd>
-    <dt>Squeeze</dt><dd>The beam lights up only while the levers are pressed.</dd></dl>
-    <a class="gyro-inline" href="rehaptic.html#planned-activities">Watch both game concepts →</a></div>
-    <div class="spin-example" data-root="../viewer/"><div class="spin-hud"><strong>Position simulation</strong><span class="spin-coords"></span></div>
-    <div class="spin-space" tabindex="0" role="group" aria-label="Move grip with arrow keys">
-    <svg class="spin-lines" viewbox="0 0 100 100" preserveaspectratio="none" aria-hidden="true"><path d="M0 50H100M50 0V100"></path><line x1="50" y1="50" x2="50" y2="50"></line></svg>
-    <div class="spin-frame">
-    <svg viewbox="0 0 520 250" aria-hidden="true"><path d="M76 175A196 196 0 0 1 444 175" fill="none" stroke="#94d9ff" stroke-width="6" stroke-dasharray="1 10"></path><circle cx="260" cy="183" r="8" fill="white"></circle><path d="M260 183V14" stroke="#90eaff" stroke-width="3"></path></svg>
-    <canvas width="640" height="416" aria-hidden="true"></canvas><div class="spin-beam"></div></div></div>
-    <div class="spin-tests"><button type="button" data-lift="">Lift straight up ↑</button><button type="button" data-turn="">Turn in place ↻</button></div>
-    <div class="spin-switch"><label for="angle">Tilt</label><input id="angle" type="range" min="-45" max="45" value="0" step="1"><output for="angle">0°</output>
-    <button type="button" aria-pressed="false">Squeeze</button></div>
-    <div class="spin-switch"><label for="spin-z">Depth</label><input id="spin-z" type="range" min="-100" max="100" value="0" step="5"><output for="spin-z">0</output><button class="spin-reset" type="button">Reset</button></div>
-    <span class="spin-foot">Drag the grip or use the arrow keys. X, Y and depth are simulated offsets from center (−100 to 100), not physical measurements.</span>
+    <div class="spin-copy"><p class="kicker">How motion sensing works</p>
+    <h2>Move, tilt and<br>squeeze the grip</h2>
+    <p>Lift the grip without tilting it, then tilt it in place. Squeeze it and only the levers move.</p>
+    <dl class="motion-key"><dt>Position</dt><dd>Drag the grip on screen. We’re exploring the use of a camera to track a marker on the grip and estimate its position.</dd>
+    <dt>Rotation</dt><dd>A gyroscope measures angular velocity. Here, the angle shows how far the grip has turned.</dd>
+    <dt>Press depth</dt><dd>Each finger has its own lever. In this example, all four levers move together.</dd></dl>
+    <a class="gyro-inline" href="rehaptic.html#lineup">Explore Rehaptic activities →</a></div>
+    <div class="motion-console">
+     <div class="mc-title"><strong>Grip simulation</strong><button type="button" data-home="">Reset ↺</button></div>
+     <div class="mc-board" tabindex="0" role="group" aria-label="Drag the grip or use the arrow keys to move it">
+      <svg class="mc-grid" viewbox="0 0 100 100" preserveaspectratio="none" aria-hidden="true">
+       <path d="M0 50H100M50 0V100"></path><line x1="50" x2="50" y1="50" y2="50"></line>
+      </svg>
+      <div class="mc-object" aria-hidden="true">
+       <div class="mc-orbit"></div>
+       <svg class="mc-case" viewbox="110 -2 418 418">
+        <defs>
+         <clippath id="mc-body"><path d="M120 12H500V392H120V330H219L224 256L240 198L272 141L320 87L289 39H120Z"></path></clippath>
+         <clippath id="mc-levers"><path d="M120 39H289L320 87L272 141L240 198L224 256L219 330H120Z"></path></clippath>
+        </defs>
+        <g transform="rotate(-14 320 208)">
+         <g class="mc-bank"><g clip-path="url(#mc-levers)"><image width="640" height="416" href="../viewer/motion.webp"></image></g>
+          <path d="M276 72l-10 15M237 135l-9 20M206 202l-5 25M186 277v24" fill="none" stroke="#0077c7" stroke-linecap="round" stroke-width="10"></path>
+         </g>
+         <g clip-path="url(#mc-body)"><image width="640" height="416" href="../viewer/motion.webp"></image></g>
+        </g>
+       </svg>
+      </div>
+      <span class="mc-position"></span>
+      <span class="mc-state"><i></i><b></b></span>
+     </div>
+     <div class="mc-actions">
+      <button type="button" data-lift="" aria-pressed="false">Lift</button>
+      <button type="button" data-turn="" aria-pressed="false">Tilt</button>
+      <button type="button" data-press="" aria-pressed="false">Squeeze</button>
+     </div>
+     <label class="mc-field" for="angle">Tilt<input id="angle" type="range" min="-45" max="45" value="0"><output for="angle">0°</output></label>
+     <label class="mc-field" for="spin-z">Depth<input id="spin-z" type="range" min="-100" max="100" step="5" value="0"><output for="spin-z">0</output></label>
+     <label class="mc-field" for="lever-depth">Press depth<input id="lever-depth" type="range" min="0" max="100" value="0"><output for="lever-depth">0%</output></label>
+     <p class="mc-note">Drag the grip or use the arrow keys. Positions are relative to the centre. All readings are simulated.</p>
     </div></div></section><section class="section">
       <div class="wrap narrow">
         <p class="notice"><strong>Performance record notice</strong>These values are records of how training was done. They are not a diagnosis, and medical decisions belong to a medical professional.</p>
