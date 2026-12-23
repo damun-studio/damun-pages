@@ -1,0 +1,38 @@
+/* Product gallery. Keep one shared set of rows across all activities. */
+#main #lineup {--play-type:"Pretendard Variable",var(--font);--play-blue:#165dc6}
+html[lang=en] #main #lineup {--play-type:var(--round)}
+#main #lineup .eng-pick h2 {font-family:var(--play-type);font-weight:590;letter-spacing:-.032em}
+#main #lineup .eng-options button {font-family:var(--play-type);font-weight:490;letter-spacing:-.012em;border-radius:11px}
+#main #lineup .eng-options button[aria-pressed=true] {font-weight:580;color:#124b9d;border-color:#78a7e6;background:#e9f3ff}
+#main #lineup .eng-screen {
+  min-width:0;padding:clamp(14px,1.55vw,24px);border:1px solid #dbe6f3;border-radius:24px;
+  background:linear-gradient(155deg,#e8f1fc,#f6f9fd 77%);font-family:var(--play-type)
+}
+#main #lineup .eng-tablet {border-radius:16px;box-shadow:0 7px 18px -10px #102b574a}
+#main #lineup .eng-screen figcaption {margin:12px 2px 0;padding:15px 0 0;border-top:1px solid #d8e3f0}
+#main #lineup .eng-screen .activity-title h3 {font:600 clamp(1.2rem,1.68vw,1.48rem)/1.32 var(--play-type);letter-spacing:-.025em;color:#122c4b}
+#main #lineup .eng-screen .in-development {gap:6px;font:490 .84rem/1.4 var(--play-type);color:#345b8a;background:transparent;padding:0}
+#main #lineup .in-development:before {content:"";width:6px;height:6px;background:#4282d8;border-radius:50%}
+#main #lineup .eng-screen figcaption p {font:410 1rem/1.6 var(--play-type);letter-spacing:-.012em;color:#405871;margin:6px 0 0;word-break:keep-all;text-wrap:pretty}
+#main #lineup .eng-screen .activity-areas {margin-top:13px;gap:8px 15px;align-items:center}
+#main #lineup .activity-areas b {font:460 .85rem/1.45 var(--play-type);color:#526983}
+#main #lineup .activity-areas ul {gap:6px 14px}
+#main #lineup .activity-areas li {font:520 .91rem/1.4 var(--play-type);border:none;background:none;padding:0;min-height:22px;color:#204879}
+#main #lineup .activity-areas svg {color:var(--play-blue)}
+@media(max-width:620px) {
+ #main #lineup .eng-screen {padding:10px 10px 15px;border-radius:18px}
+ #main #lineup .eng-tablet {border-radius:11px}
+ #main #lineup .eng-screen figcaption {margin:7px 4px 0;padding-top:12px}
+ #main #lineup .eng-screen figcaption p {font-size:.95rem}
+ #main #lineup .eng-screen .activity-areas {margin-top:9px;gap:5px 10px}
+ #main #lineup .activity-areas ul {gap:5px 10px}
+ #main #lineup .activity-areas li {font-size:.86rem}
+}
+@container(max-width:520px) {
+ html[lang=en] #main #lineup .eng-screen .activity-areas {align-items:flex-start}
+}
+@container(max-width:355px) {
+ #main #lineup .eng-screen .activity-title h3 {font-size:1.1rem}
+ #main #lineup .eng-screen .in-development {font-size:.76rem;gap:4px}
+ #main #lineup .activity-areas ul {gap:4px 8px}
+}
