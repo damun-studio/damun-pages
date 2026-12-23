@@ -44,9 +44,9 @@
 .page-rehaptic #lineup .eng-transport .clip-audio {width:auto;min-width:68px;color:#144a90;background:#e9f3ff;font-weight:560;font-size:.85rem;border-radius:12px;white-space:nowrap;padding:0 10px}
 .page-rehaptic #lineup .clip-audio[aria-pressed=true] {background:#164e9d;color:white}
 .page-rehaptic #lineup .eng-transport input {min-width:0}
-.page-rehaptic #lineup .concept-film .eng-tablet video {aspect-ratio:2.32}
+
 .page-rehaptic #lineup .eng-gallery {align-items:start}
-.page-rehaptic #lineup .eng-screen {align-self:center;min-width:0}
+.page-rehaptic #lineup .eng-screen {align-self:start;min-width:0}
 .page-index .eng-home .home-intro-grid {row-gap:28px;padding-block:clamp(32px,4vw,64px)}
 .page-rehaptic main .product-hero .product-intro .lead {margin-bottom:0}
 @media(max-width:950px){
@@ -61,3 +61,96 @@
 .page-rehaptic #lineup .eng-toggle.running:before {border-style:solid;border-width:0 4px;width:12px}
 .page-rehaptic #lineup .eng-transport button {height:44px}
 .page-rehaptic #lineup .eng-transport .clip-audio {height:44px}
+
+/* Share one stage across clips. Even a longer translation reserves its space
+   before the selection changes. Only the active figure is visible or focusable. */
+.page-rehaptic #lineup .eng-screen {
+  display:grid;grid-template-columns:minmax(0,1fr);align-self:start;
+  margin:0;container-type:inline-size;overflow-anchor:none;
+}
+.page-rehaptic #lineup .eng-screen > figure {
+  grid-area:1/1;min-width:0;margin:0;align-self:start;
+}
+.page-rehaptic #lineup .eng-screen > figure[hidden] {
+  display:block!important;visibility:hidden;pointer-events:none;
+}
+.page-rehaptic #lineup .eng-screen .eng-tablet video {
+  display:block;width:100%;height:auto;aspect-ratio:8/5;object-fit:contain;background:#07182e;
+}
+.page-rehaptic #lineup .eng-screen .eng-transport:not([hidden]) {
+  display:grid;grid-template-columns:44px minmax(0,1fr) 4ch 81px 44px;
+  gap:9px;align-items:center;margin:10px 0 0;
+}
+.page-rehaptic #lineup .eng-transport :is(.eng-toggle,.eng-full,.clip-audio,input){width:100%;margin:0;min-width:0}
+.page-rehaptic #lineup .eng-transport .no-audio {text-align:center;font-size:.84rem;color:#576e88;font-weight:510}
+.page-rehaptic #lineup .eng-transport >span {text-align:center}
+.page-rehaptic #lineup .eng-options button {font-weight:560}
+.page-rehaptic #lineup .eng-options button[aria-pressed=true] {font-weight:560}
+.page-rehaptic #lineup .eng-screen figcaption {margin:10px 0 0}
+.page-rehaptic #lineup .eng-screen .activity-title {
+  display:flex;align-items:center;justify-content:flex-start;gap:10px;min-height:32px;
+}
+.page-rehaptic #lineup .eng-screen .in-development {
+  display:inline-flex;align-items:center;min-height:24px;padding:2px 9px;
+  color:#4c6582;background:#f0f4f8;border-radius:7px;font-size:.79rem;font-weight:540;white-space:nowrap;
+}
+.page-rehaptic #lineup .eng-screen .activity-areas {
+  display:flex;align-items:center;justify-content:flex-start;gap:8px 13px;margin:10px 0 0;
+  font-size:.9rem;line-height:1.35;
+}
+.activity-areas b {color:#4a617c;font-weight:550;white-space:nowrap}
+.activity-areas ul {list-style:none;display:flex;gap:6px;flex-wrap:wrap;padding:0;margin:0}
+.activity-areas li {
+  display:inline-flex;align-items:center;white-space:nowrap;gap:5px;margin:0;
+  border:1px solid #d7e7fa;border-radius:9px;background:#eff6ff;color:#134b91;
+  min-height:31px;padding:4px 10px;font-weight:560;font-size:.91rem;
+}
+.activity-areas svg {width:16px;height:16px;flex:none;color:#2164b6}
+.page-rehaptic #lineup .eng-screen figcaption p {line-height:1.58;margin-top:12px;text-wrap:pretty}
+@supports (grid-template-rows:subgrid) {
+  .page-rehaptic #lineup .eng-screen {grid-template-rows:repeat(5,auto)}
+  .page-rehaptic #lineup .eng-screen > figure,
+  .page-rehaptic #lineup .eng-screen > figure[hidden] {
+    display:grid!important;grid-row:1 / -1;grid-template-rows:subgrid;grid-template-columns:minmax(0,1fr);align-self:stretch;
+  }
+  .page-rehaptic #lineup .eng-screen figcaption {
+    grid-row:3/6;display:grid;grid-template-rows:subgrid;grid-template-columns:minmax(0,1fr);
+  }
+}
+@container(max-width:520px){
+  .page-rehaptic #lineup .eng-screen .eng-transport:not([hidden]) {gap:4px;grid-template-columns:42px minmax(0,1fr) 4ch 74px 42px}
+  .page-rehaptic #lineup .eng-screen .activity-areas {font-size:.85rem;gap:6px 10px;margin-top:7px}
+  .activity-areas li {font-size:.84rem;padding:4px 8px;gap:4px;min-height:29px}
+  .activity-areas svg {width:14px;height:14px}
+  html[lang=en] .page-rehaptic #lineup .eng-screen .activity-areas {flex-direction:column;align-items:start;justify-content:center}
+}
+@container(max-width:355px){
+  .page-rehaptic #lineup .eng-screen .eng-transport:not([hidden]) {grid-template-columns:38px minmax(0,1fr) 4ch 65px 38px;gap:2px}
+  .page-rehaptic #lineup .eng-screen .eng-transport .clip-audio {padding-inline:3px;font-size:.79rem}
+  .page-rehaptic #lineup .eng-screen .activity-title {gap:5px}
+  .page-rehaptic #lineup .eng-screen .activity-title h3 {font-size:1.12rem}
+  .page-rehaptic #lineup .eng-screen .in-development {font-size:.72rem;padding-inline:6px}
+  .activity-areas ul {gap:4px}
+  .activity-areas li {padding:4px 6px;font-size:.8rem}
+  html[lang=en] .activity-areas svg {display:none}
+}
+@container(max-width:310px){
+ .page-rehaptic #lineup .eng-screen .activity-areas {gap:6px}
+ .activity-areas svg {display:none}
+ .activity-areas li {font-size:.78rem}
+}
+@media(max-width:950px){
+ .page-rehaptic main #lineup .eng-gallery {gap:16px}
+ .page-rehaptic #lineup .eng-screen {padding-top:0}
+}
+
+/* The site already reserves the fixed header via scroll-padding. */
+.page-rehaptic #main #lineup {scroll-margin-top:calc(24px - var(--section-space,54px))}
+.page-rehaptic #lineup .eng-gallery {scroll-margin-top:20px}
+.page-rehaptic #lineup .eng-options {margin-bottom:0}
+@media(max-width:620px) {
+ .page-rehaptic #main #lineup {scroll-margin-top:-24px}
+ .page-rehaptic #lineup .eng-options button {min-height:46px}
+ .page-rehaptic #lineup .eng-screen figcaption {margin-top:6px}
+ .page-rehaptic #lineup .eng-screen .activity-title {min-height:27px}
+}

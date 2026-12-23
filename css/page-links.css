@@ -1,0 +1,106 @@
+/* Destination buttons share a direction cue. The native links keep their URLs. */
+body[class] main a[data-route]:not([data-route="card"]),
+body[class] footer.site-footer a[data-route="utility"] {
+  display:inline-flex;align-items:center;justify-content:center;vertical-align:middle;
+  box-sizing:border-box;max-width:100%;min-height:46px;
+  gap:14px;padding:9px 15px 9px 18px;
+  border-radius:13px;border:1px solid #c8daf4;
+  background:#edf5ff;color:#134d9f;
+  font-family:var(--round);font-size:.97rem;font-weight:590;line-height:1.4;
+  letter-spacing:-.018em;text-decoration:none;text-align:start;word-break:keep-all;
+  box-shadow:0 1px 2px #0a326508;
+}
+body[class] main a[data-route]::before,body[class] main a[data-route]::after,
+body[class] footer.site-footer a[data-route]::after{content:none}
+body[class] a[data-route] .route-icon,body[class] main a.btn .route-icon{
+  flex:none;display:block;width:19px;height:19px;stroke:currentColor
+}
+body[class] main a[data-route="on-dark"]:not([data-route="card"]) {
+  min-height:48px;color:#fff;background:#ffffff0d;border-color:#b6d7ff80;
+  box-shadow:none;gap:11px;padding-inline:17px
+}
+body.page-rehaptic main .product-hero a.movie-link[data-route="on-dark"] {
+  color:#0f3464;background:#f5faff;border-color:#f5faff;padding-inline:19px;gap:16px
+}
+body.page-index .eng-home .home-actions {column-gap:12px;row-gap:12px}
+body.page-index .eng-home .home-actions a.btn {min-height:48px}
+body[class] main .studio-about a.studio-link[data-route]{margin-top:10px}
+body[class] main .mode-body a.go[data-route] {margin-top:auto;align-self:flex-start}
+body[class] main .cta a.btn {display:inline-flex;align-items:center;gap:12px}
+body[class] main a[data-route="compact"]:not([data-route="card"]) {
+  font-size:.9rem;min-height:44px;gap:9px;padding:8px 13px;border-radius:12px;
+}
+body[class] main .fine:has(a[data-route="compact"]){
+ display:flex;align-items:center;gap:10px 18px;flex-wrap:wrap
+}
+body[class] main #lineup .fine:has(a[data-route="compact"]){justify-content:center;margin-top:26px}
+body[class] main a[data-route="inline"]:not([data-route="card"]) {
+  font:inherit;color:#134d9f;font-weight:600;gap:.26em;line-height:1.45;
+  padding:.14em .45em;margin:1px 0;border:0;box-shadow:none;border-radius:7px;
+  background:#e6f1ff;vertical-align:baseline;min-height:0;white-space:nowrap
+}
+body[class] main a[data-route="inline"] .route-icon {width:1em;height:1em;align-self:center}
+body[class] main a[data-direction="mail"] .route-icon{order:-1}
+body.page-index .paths .pair a[data-route="card"] {
+  border:1px solid #d9e4f3;border-radius:20px;box-shadow:0 4px 18px #10346707;
+  text-decoration:none;display:block
+}
+body.page-index .pair a[data-route="card"] h3 {display:flex;align-items:center;justify-content:space-between;gap:10px}
+body.page-index .pair a[data-route="card"] .route-icon{
+  background:#e8f2ff;color:#1655ae;box-sizing:border-box;width:36px;height:36px;padding:8px;border-radius:50%
+}
+body[class] footer.site-footer .footer-utilities {gap:8px;flex-wrap:wrap}
+body[class] footer.site-footer .footer-utilities a[data-route="utility"]{
+  min-height:44px;gap:5px;background:#ffffff09;border-color:#ffffff36;color:#eef5ff;
+  border-radius:11px;padding:8px 11px;font-size:.88rem;font-weight:490;
+}
+body[class] footer.site-footer .footer-utilities a[data-route] .route-icon{width:15px;height:15px;color:#a4caff}
+body[class] a[data-route]:focus-visible {outline:3px solid #508afa;outline-offset:4px}
+body[class] :is(.eng-home, .site-footer,.product-hero) a[data-route]:focus-visible {outline-color:#85eaff}
+@media (hover:hover) {
+  body[class] main a[data-route]:not([data-route="card"]):hover{
+    background:#dcecff;color:#0b448e;border-color:#94b8e8;text-decoration:none;
+  }
+  body.page-index main .eng-home .home-actions a[data-route="on-dark"]:hover,
+  body[class] footer.site-footer .footer-utilities a[data-route="utility"]:hover {
+    color:#fff;background:#ffffff1f;border-color:#bddeffb3
+  }
+  body.page-index .paths .pair a[data-route="card"]:hover {border-color:#94b9e6;box-shadow:0 8px 28px #12488312}
+  body.page-index .pair a[data-route="card"]:hover .route-icon {background:#205dc0;color:white}
+}
+@media(prefers-reduced-motion:no-preference){
+ body[class] a[data-route],body[class] a[data-route] .route-icon {transition:background-color .18s,color .18s,border-color .18s,box-shadow .18s,transform .18s}
+ body[class] a[data-route]:is(:hover,:focus-visible):not([data-direction="mail"]) .route-icon {transform:translateX(2px)}
+ body[class] a[data-route][data-direction="down"]:is(:hover,:focus-visible) .route-icon {transform:translateY(2px)}
+ body[class] a[data-route]:active{transform:translateY(1px)}
+}
+@media(max-width:1150px) and (min-width:951px), (max-width:460px){
+ body.page-index main .eng-home .home-actions a:is(.btn,[data-route="on-dark"]) {font-size:.9rem;padding-inline:13px;gap:8px}
+ body.page-index .eng-home .home-actions {gap:10px}
+}
+@media(max-width:740px){
+ body[class] main .fine:has(a[data-route="compact"]) {flex-direction:column;align-items:flex-start}
+ body[class] main #lineup .fine:has(a[data-route="compact"]) {align-items:center;text-align:center}
+ body[class] footer.site-footer .footer-utilities {gap:6px}
+ body[class] footer.site-footer .footer-utilities a[data-route="utility"] {font-size:.82rem;padding-inline:9px;gap:2px}
+}
+@media(max-width:370px) {
+ body.page-index main .eng-home .home-actions a:is(.btn,[data-route="on-dark"]) {width:100%;justify-content:space-between;padding-inline:16px}
+ body[class] footer.site-footer .footer-utilities a[data-route="utility"] {padding-inline:7px;font-size:.79rem}
+ body[class] footer.site-footer .footer-utilities a[data-route] .route-icon{width:12px}
+}
+
+body[class] main .mode-body h3 {margin-bottom:18px}
+body[class] .site-footer .f-mail a[data-route="email"] {
+  display:inline-flex;align-items:center;vertical-align:middle;gap:8px;min-height:40px;
+  font-size:.94rem;color:#eef6ff;background:#ffffff08;border:1px solid #ffffff36;
+  border-radius:11px;padding:6px 11px;text-decoration:none;margin-inline-start:4px
+}
+body[class] .site-footer .f-mail a[data-route="email"] svg {order:-1;width:17px;height:17px;color:#aad2ff;transform:none}
+body[class] .site-footer .f-mail a[data-route="email"]:hover {background:#ffffff1f;border-color:#bddeffb3}
+body[class] main #notify .actions {display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+body[class] main #notify .actions a {min-height:48px}
+body[class] main .about-intro a.intro-link[data-route] {margin-top:18px}
+@media(max-width:410px){
+ body[class] main #notify .actions a {width:100%;justify-content:center}
+}

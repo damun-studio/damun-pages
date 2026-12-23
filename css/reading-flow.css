@@ -1,0 +1,127 @@
+/* Align explanatory copy to its subject rather than the default editorial rail. */
+body[class] main :is(.head p,.setup-line,.ph-lead,.contact-guide dd,.clause-body p,.ab-facts dd,.cta-in p,.faq .ans p,.steps p,.ab-road li p,.pair p,.eng-note,.points-stack p,.home-intro-copy p,.studio-about p) {
+  text-wrap:pretty;
+}
+html[lang=ko] body[class] main :is(.ph-lead,.setup-line,.head p,.points-stack p,.contact-guide dd,.cta-in p,.ab-facts dd,.ab-year p,.eng-note,.home-intro-copy p,.studio-about p,.pair p,.clause-body p,.steps p,.faq .ans p,.ab-road p) {
+  word-break:keep-all;overflow-wrap:anywhere;
+}
+body[class] main :is(.mode-top .state,.ab-when,.eng-note,.svc-fig .concept-cap,.center-film figcaption span,.ps-reading p) {text-wrap:balance}
+body[class] main a:focus-visible {outline-offset:3px}
+body[class] main p[data-note] {
+  --note-ink:#4a617e;
+  box-sizing:border-box;max-width:none;width:100%;margin:24px 0 0;
+  padding:18px 0 0;border-top:1px solid #d7e2ef;
+  color:var(--note-ink);background:none;font-size:.92rem;line-height:1.65;
+  text-align:start;word-break:keep-all;overflow-wrap:anywhere;text-wrap:pretty;
+}
+body[class] main p[data-note] .note-line {
+  display:flex;align-items:flex-start;gap:9px;min-width:0;
+}
+body[class] main p[data-note] :is(.note-line > svg,svg:first-child:not(.route-icon)) {
+  color:#4874aa;width:18px;height:18px;flex:0 0 auto;margin-top:.2em;
+}
+body[class] #main :is(#lineup,#compare) p[data-note="action"] {
+  display:flex;align-items:center;justify-content:space-between;gap:16px 30px;
+  flex-flow:row nowrap;max-width:none;text-align:left;
+}
+body[class] #main :is(#lineup,#compare) p[data-note="action"] a {flex-shrink:0;margin:0}
+.page-rehaptic #main #lineup .eng-gallery {margin-bottom:0}
+.page-rehaptic #main #lineup p[data-note="action"] {margin-top:24px;padding-top:20px}
+.page-rehaptic #grip .grip-details {min-width:0}
+.page-rehaptic #grip .grip-details .points-stack {margin:0}
+.page-rehaptic #grip .grip-details .points-stack li:last-child {border-bottom:0}
+.page-rehaptic #grip .ip-caption {
+  display:grid;grid-template-columns:24px minmax(0,1fr);align-items:center;
+  column-gap:10px;row-gap:4px;margin:4px 0 0;padding:15px 18px;
+  background:#f3f7fc;border:1px solid #dce7f4;border-radius:14px;
+  line-height:1.53;color:#48607c;font-size:.92rem;word-break:keep-all;text-wrap:pretty;
+}
+#grip .ip-caption > svg {width:22px;height:22px;color:#28599b;align-self:start;margin-top:1px}
+#grip .ip-caption .ip-title {display:flex;align-items:center;gap:4px 10px;flex-wrap:wrap}
+#grip .ip-caption strong {font-size:1rem;font-weight:640;color:#123865}
+#grip .ip-title > span {display:inline-block;font-size:.81rem;font-weight:550;color:#425d7e;border-radius:6px;padding:2px 7px;background:#e2ecf8}
+#grip .ip-caption .ip-subject {grid-column:2}
+.page-rehaptic #main #modes .mode-body {padding-top:24px}
+.page-rehaptic #main #modes .mode-top {align-items:baseline;gap:6px 14px;flex-wrap:wrap}
+.page-rehaptic #main #modes .mode-top .state {line-height:1.5}
+.page-rehaptic #main #modes .mode-body h3 {line-height:1.32;text-wrap:balance}
+.page-rehaptic #main #modes .mode-body a {margin-top:auto}
+.page-rehaptic #main #modes .kit {position:relative}
+.page-rehaptic #main #modes p[data-note] {margin-top:20px;border-top:0;padding-top:0}
+.page-family #main #compare .table-wrap {margin-bottom:0}
+.page-family #main #compare #home-activities {margin:18px 0 0;padding:0;border-top:none;background:transparent}
+.page-family #main table.compare :is(th,td) {text-wrap:pretty}
+.page-about #main #roadmap .ab-when {margin:0 0 10px;line-height:1.55;font-weight:550;color:#496485;font-size:.9rem}
+.page-about #main #roadmap .ab-road li {padding-top:18px}
+.page-about #main #roadmap .ab-road {margin-bottom:0}
+.page-about #main #roadmap .ed-note {margin-top:26px}
+.page-about #main #history .ab-year li {align-items:baseline}
+.page-about #main #history .ab-year .ab-m {white-space:nowrap;line-height:1.65}
+.page-about #main #overview .ab-facts .ab-inline {display:inline-block;line-height:1.55}
+body[class] main p[data-note="record"] {
+  display:grid;grid-template-columns:20px minmax(0,1fr);align-items:start;gap:4px 10px;
+  background:#f3f7fc;border:0;border-radius:14px;margin:0;
+  padding:18px 22px;max-width:none;font-size:.94rem
+}
+body[class] main p[data-note="record"] strong {font-weight:620;margin:0;font-size:1rem;color:#1a3c6a}
+body[class] main p[data-note="record"] span {grid-column:2}
+.page-centers #main #records > .wrap > :is(.notice,.note,.report-disclosure) {max-width:960px;margin:18px auto 0}
+.page-centers #main #records > .wrap > .note {color:#4a617e;font-size:.93rem;line-height:1.62;text-wrap:pretty}
+.page-centers #main #records .report-disclosure > summary {padding-inline:14px;line-height:1.6}
+.page-centers #main .setup-line {line-height:1.68}
+.page-technology #main .section:has(> .wrap.narrow > .notice) {padding-block:32px}
+.page-technology #main .section > .wrap.narrow:has(> .notice) {max-width:calc(var(--wrap) + 2 * var(--gutter))}
+.page-technology #main .section .wrap.narrow > .notice {max-width:none}
+.page-technology #main .eng-art .eng-note {margin:14px 0 0;line-height:1.6;min-height:3.2em}
+.page-contact #main .contact-guide dd {line-height:1.74}
+.page-privacy #main .clause-body li {overflow-wrap:anywhere;line-height:1.72}
+.page-404 #main .actions {display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+@media(min-width:901px) {
+  .page-404 #main .notfound .wrap {max-width:1000px;align-items:stretch}
+  .page-404 #main .notfound :is(.missing-copy,.nf-en) {display:flex;flex-direction:column;padding-block:0}
+  .page-404 #main .notfound .actions {margin-top:auto;padding-top:26px}
+  .page-404 #main .notfound .actions a {padding-inline:15px}
+}
+.page-404 #main .actions > a {margin:0;min-height:48px}
+@media(max-width:740px) {
+  body[class] #main :is(#lineup,#compare) p[data-note="action"] {display:flex;flex-direction:column;align-items:stretch;gap:14px}
+  body[class] #main :is(#lineup,#compare) p[data-note="action"] a {align-self:flex-start;justify-content:space-between}
+  body[class] main p[data-note] {font-size:.885rem;line-height:1.64;margin-top:18px;padding-top:16px}
+  .page-rehaptic #main #lineup p[data-note="action"] {padding-top:16px;margin-top:18px}
+  .page-rehaptic #grip .ip-caption {font-size:.86rem;padding:14px;column-gap:7px;grid-template-columns:21px 1fr}
+  #grip .ip-caption strong {font-size:.94rem}
+  #grip .ip-caption > svg {width:19px;height:19px}
+  .page-rehaptic #main #modes .mode-body {padding-top:18px}
+  .page-rehaptic #main #modes .mode-top {align-items:flex-start}
+  .page-rehaptic #main #modes .mode-body h3 {margin-bottom:14px}
+  body[class] main p[data-note="record"] {padding:15px 16px;column-gap:7px;font-size:.88rem}
+  .page-about #main #roadmap .ab-road {gap:24px}
+  .page-about #main #roadmap .ab-when {margin-bottom:6px}
+  .page-404 #main .actions > a {flex:1 1 100%;justify-content:center}
+}
+@media(max-width:480px) {
+  body[class] #main :is(#lineup,#compare) p[data-note="action"] a {width:100%;padding-inline:16px}
+  .page-technology #main .eng-art .eng-note {font-size:.86rem}
+  .page-index #main .home-actions {row-gap:10px}
+}
+
+@media(min-width:901px) {
+  @supports (grid-template-rows:subgrid) {
+    .page-about #main #roadmap .ab-road > li {display:grid;grid-row:span 3;grid-template-rows:subgrid}
+    .page-about #main #roadmap .ab-road .ab-when {align-self:start;text-wrap:balance}
+  }
+}
+
+@media(min-width:761px) {
+  @supports (grid-template-rows:subgrid) {
+    .page-rehaptic #main #modes .modes {grid-template-rows:repeat(4,auto)}
+    .page-rehaptic #main #modes .mode {grid-row:span 4}
+    .page-rehaptic #main #modes .mode-body {display:grid;grid-row:span 3;grid-template-rows:subgrid}
+    .page-rehaptic #main #modes .mode-top {align-content:start}
+    .page-rehaptic #main #modes .mode-body h3 {margin-bottom:18px}
+    .page-rehaptic #main #modes .mode-body > a {justify-self:start}
+  }
+}
+@media(min-width:761px) and (max-width:1000px) {
+  html[lang=en] .page-rehaptic #main #modes .mode-top {flex-direction:column;align-items:start;justify-content:start}
+}
